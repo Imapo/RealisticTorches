@@ -1,0 +1,20 @@
+Configs: {
+	RealisticTorchesConfig: {
+		DisplayName: Realistic Torches Config
+
+		BurnTimeSeconds: {
+			Label: Burn Time Seconds
+			Tooltip: ""
+		}
+
+		BurnTimeVariance: {
+			Label: Burn Time Variance
+			Tooltip: ""
+		}
+
+		LeaveAshes: {
+			Label: Leave Ashes
+			Tooltip: ""
+		}
+	}
+}

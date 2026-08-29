@@ -1,0 +1,4 @@
+displayName = Реалистичные факелы
+author = ТвойНик
+version = 1.0.0
+buildVersion = 1.4.4
