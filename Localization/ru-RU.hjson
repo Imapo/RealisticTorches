@@ -1,0 +1,27 @@
+Mods: {
+	RealisticTorches: {
+		DisplayName: Реалистичные факелы
+		Description: Факелы больше не горят вечно.
+
+		Configs: {
+			RealisticTorchesConfig: {
+				DisplayName: Настройки мода
+
+				BurnTimeSeconds: {
+					Label: Время горения (сек)
+					Tooltip: Базовое время горения факела в секундах.
+				}
+
+				BurnTimeVariance: {
+					Label: Разброс времени
+					Tooltip: Процент случайного отклонения от базового времени.
+				}
+
+				LeaveAshes: {
+					Label: Оставлять пепел
+					Tooltip: Оставлять частицы после сгорания факела.
+				}
+			}
+		}
+	}
+}

@@ -1,4 +1,4 @@
-displayName = Реалистичные факелы
-author = ТвойНик
-version = 1.0.0
+displayName = Imapo's Realistic Torches
+author = Imapo
+version = 0.2
 buildVersion = 1.4.4

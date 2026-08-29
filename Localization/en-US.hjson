@@ -1,0 +1,27 @@
+Mods: {
+	RealisticTorches: {
+		DisplayName: Realistic Torches
+		Description: Torches no longer burn forever.
+
+		Configs: {
+			RealisticTorchesConfig: {
+				DisplayName: Mod Settings
+
+				BurnTimeSeconds: {
+					Label: Burn Time (seconds)
+					Tooltip: Base burn time of a torch in seconds.
+				}
+
+				BurnTimeVariance: {
+					Label: Time Variance
+					Tooltip: Random deviation from base time.
+				}
+
+				LeaveAshes: {
+					Label: Leave Ashes
+					Tooltip: Leave particles after torch burns out.
+				}
+			}
+		}
+	}
+}

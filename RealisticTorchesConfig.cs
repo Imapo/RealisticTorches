@@ -14,6 +14,7 @@ namespace RealisticTorches
 
         [DefaultValue(0.15f)]
         [Range(0f, 1f)]
+        [Increment(0.05f)]
         public float BurnTimeVariance { get; set; } = 0.15f;
 
         [DefaultValue(true)]
