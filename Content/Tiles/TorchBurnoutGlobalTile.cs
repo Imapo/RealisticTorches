@@ -14,7 +14,6 @@ namespace RealisticTorches.Content.Tiles
         {
             if (!TileID.Sets.Torch[type]) return;
 
-            // Проверяем, есть ли уже entity для этого факела
             if (TileEntity.ByPosition.TryGetValue(new Point16(i, j), out var existing))
             {
                 if (existing is TorchBurnoutEntity b)
@@ -25,14 +24,12 @@ namespace RealisticTorches.Content.Tiles
                     }
                     else
                     {
-                        // Спавним визуальные эффекты
                         SpawnBurningEffects(i, j, b.BurnProgress);
                     }
                 }
                 return;
             }
 
-            // Создаём новый entity для только что поставленного факела
             var entityInstance = ModContent.GetInstance<TorchBurnoutEntity>();
             int entityId = entityInstance.Place(i, j);
             
@@ -46,11 +43,9 @@ namespace RealisticTorches.Content.Tiles
         {
             Vector2 torchPos = new Vector2(i * 16f + 8f, j * 16f + 4f);
 
-            // После 60% — начинаем спавнить дым
             if (progress > 0.6f)
             {
-                // Чем ближе к догоранию, тем чаще дым
-                float smokeChance = (progress - 0.6f) / 0.4f; // 0..1
+                float smokeChance = (progress - 0.6f) / 0.4f;
                 
                 if (Main.rand.NextFloat() < smokeChance * 0.3f)
                 {
@@ -63,10 +58,9 @@ namespace RealisticTorches.Content.Tiles
                 }
             }
 
-            // После 75% — добавляем искры
             if (progress > 0.75f)
             {
-                float sparkChance = (progress - 0.75f) / 0.25f; // 0..1
+                float sparkChance = (progress - 0.75f) / 0.25f;
                 
                 if (Main.rand.NextFloat() < sparkChance * 0.2f)
                 {
@@ -78,7 +72,6 @@ namespace RealisticTorches.Content.Tiles
                 }
             }
 
-            // После 85% — очень яркие искры и больше дыма
             if (progress > 0.85f)
             {
                 if (Main.rand.NextFloat() < 0.15f)
@@ -135,21 +128,6 @@ namespace RealisticTorches.Content.Tiles
             b *= intensity;
         }
 
-        public override void PostDraw(int i, int j, int type, SpriteBatch spriteBatch)
-        {
-            if (!TileID.Sets.Torch[type]) return;
-            if (!TileEntity.ByPosition.TryGetValue(new Point16(i, j), out var te) || te is not TorchBurnoutEntity burnout)
-                return;
-
-            float progress = burnout.BurnProgress;
-            if (progress <= 0.6f) return;
-
-            float darkness = (progress - 0.6f) / 0.4f;
-            Color overlay = new Color(0, 0, 0, (int)(darkness * 140));
-
-            Vector2 worldPos = new Vector2(i * 16f, j * 16f) - Main.screenPosition;
-            Texture2D px = Terraria.GameContent.TextureAssets.MagicPixel.Value;
-            spriteBatch.Draw(px, new Rectangle((int)worldPos.X, (int)worldPos.Y, 16, 16), overlay);
-        }
+        // УБРАЛИ PostDraw — квадрат больше не рисуется
     }
 }
